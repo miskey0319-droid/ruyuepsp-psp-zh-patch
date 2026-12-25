@@ -12,27 +12,29 @@
 ## 内容
 
 ```
-ruyuepsp-修改版-第11版/
+ruyuepsp-v13/
 ├── README.md
-├── patch/                    # 补丁源文件（UTF-16LE + BOM + CRLF，可直接用 rebuild.py 重建）
-│   ├── script_psp_pad.ks          # 新增：PSP 按键 hook + 菜单 / 存档界面 / 对话框
-│   ├── script_ruyue_adapter.ks    # withback=false、rule 转场→crossfade
-│   ├── script_ruyue_stand.ks      # 立绘 tick 节流 30ms
-│   ├── script_first.ks / mode_saveload.ks / mode_title.ks / message.ks / customDialog.ks
-│   ├── system_MessageLayerADV.tjs # 关逐字淡入 + 逐字快速 drawText 路径
-│   ├── system_SharedContinuousHandler.tjs  # contfreq 240→60
-│   ├── system_MainWindow.tjs      # padKeyMap 接入 pspOnPad
-│   ├── rebuild.py / verify.py     # 重建与校验脚本（在 Termux + python3 下跑）
-│   ├── extra.txt / drop.txt       # 新增/删除的 xp3 条目清单（JPG 图片）
-│   └── tools/                     # 音频转码、PNG→JPG 转换脚本（ffmpeg + PIL）
-└── ruyuepsp/                 # 可直接放进 PSP/GAME/ 的游戏目录
-    ├── EBOOT.PBP
-    └── data.xp3              # 第 13 版，375,409,935 字节（md5 8cbc8445ed930e8b0218673f690a4d06）
+├── EBOOT.PBP                 ← 游戏本体（PSP 可执行文件）
+├── data.xp3                  ← 修改版数据，第 13 版，375,409,935 字节
+│                                md5 8cbc8445ed930e8b0218673f690a4d06
+└── patch/                    ← 补丁源文件（玩游戏不需要，只是存档/可重现用）
+    ├── script_psp_pad.ks          # 新增：PSP 按键 hook + 菜单 / 存档界面 / 对话框
+    ├── script_ruyue_adapter.ks    # withback=false、rule 转场→crossfade
+    ├── script_ruyue_stand.ks      # 立绘 tick 节流 30ms
+    ├── script_first.ks / mode_saveload.ks / mode_title.ks / message.ks / customDialog.ks
+    ├── system_MessageLayerADV.tjs # 关逐字淡入 + 逐字快速 drawText 路径
+    ├── system_SharedContinuousHandler.tjs  # contfreq 240→60
+    ├── system_MainWindow.tjs      # padKeyMap 接入 pspOnPad
+    ├── rebuild.py / verify.py     # 重建与校验脚本（在 Termux + python3 下跑）
+    ├── extra.txt / drop.txt       # 新增/删除的 xp3 条目清单（JPG 图片）
+    └── tools/                     # 音频转码、PNG→JPG 转换脚本（ffmpeg + PIL）
 ```
 
 ## 使用方法
 
-把 `ruyuepsp/` 整个文件夹拷到 PSP 的 `ms0:/PSP/GAME/` 下（或 PPSSPP 的 `PSP/GAME/`），直接开局即可。
+把 `ruyuepsp-v13` 整个文件夹拷到 PSP 的 `ms0:/PSP/GAME/` 下（或 PPSSPP 的 `PSP/GAME/`），直接开局即可。
+
+（如果想改名，改成别的也行，只要文件夹里有 EBOOT.PBP + data.xp3 就行。）
 
 **还原原版**：`data.xp3` 改回原始包（442,447,091 字节）即可，本仓库不包含原包。
 
