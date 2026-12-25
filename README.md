@@ -72,3 +72,10 @@ ruyuepsp-修改版-第11版/
 
 - 菜单里「快速存档」在用户 PSP 上偶发闪退，尚无日志线索（`krkr.console.log` 在闪退前无异常记录）
 - `bgm/*.ogg` 未转码（44.1k 立体声保留）：`.sli` 循环点按 44.1k 采样索引写的，改采样率需同步缩放
+
+---
+
+## 联系
+
+- Telegram: [@miskey0319](https://t.me/miskey0319)
+- GitHub: [@miskey0319-droid](https://github.com/miskey0319-droid)
