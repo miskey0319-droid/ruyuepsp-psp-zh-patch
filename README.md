@@ -1,6 +1,6 @@
 > 📮 **Telegram: [@miskey0319](https://t.me/miskey0319)** · GitHub: [@miskey0319-droid](https://github.com/miskey0319-droid)
 
-# 如月真绫的指导 — PSP 移植版（ruyuepsp）修改补丁 · 第 11 版
+# 如月真绫的指导 — PSP 移植版（ruyuepsp）修改补丁 · 第 12 版
 
 给 PSP 移植版《如月真绫的指导》（Kirikiri SDL2 PSP / `ruyuepsp`）做的**性能优化 + PSP 实体按键适配 + bug 修复**。
 作者：**小满 & miskey0319**
@@ -27,7 +27,7 @@ ruyuepsp-修改版-第11版/
 │   └── tools/                     # 音频转码、PNG→JPG 转换脚本（ffmpeg + PIL）
 └── ruyuepsp/                 # 可直接放进 PSP/GAME/ 的游戏目录
     ├── EBOOT.PBP
-    └── data.xp3              # 第 11 版，257,873,441 字节（md5 3754d6dc17e81a7fe9a015c338f17936）
+    └── data.xp3              # 第 12 版，375,409,296 字节（md5 519cc8ecbb5e28202f432ad0f3d02798）
 ```
 
 ## 使用方法
@@ -46,11 +46,11 @@ ruyuepsp-修改版-第11版/
 | 2 | `ruyue_adapter.ks` / `message.ks` | 消息层 `withback="false"`：每个字不再往背面消息层再画一遍（原来是双份渲染） |
 | 3 | `SharedContinuousHandler.tjs` | `defaultcontfreq` 240 → 60（TJS 连续回调 4ms → 16ms） |
 | 4 | `ruyue_stand.ks` | 立绘 tick 循环节流到 ~30ms |
-| 5 | 音频全量转码（第 10 版） | 4485 个 OGG（语音 4277 / sound 199 / se 9）：44.1kHz 立体声 → **22.05kHz 单声道 Vorbis q4**。语音左右声道实测完全相同（双声道装了同一份内容），转单声道无内容损失；解码量降到约 1/4；267MB → 155MB |
+| 5 | ~~音频全量转码~~ **（第12版已回滚）** | 第 10 版把 4485 个 OGG 转成了 22.05kHz 单声道（267MB → 155MB），结果 **PSP 上播放变调（升八度，声音像小黄人）** → 第 12 版已把全部 OGG 恢复为原始 44.1kHz 立体声（校验与原始逐字节一致）。音频优化放弃 |
 | 6 | PNG → JPG（第 11 版） | `bgimage/bgimage_l/evimage/evimage_l` 里 418 个 480×272 不透明 PNG → JPG q90（81MB → 14MB）；3 个带真透明的 ev 图保留 PNG |
 | 7 | 转场（第 11 版） | 5 处 rule 的 `universal` 转场（逐像素算 alpha）→ `crossfade`（代价：失去百叶窗/擦除效果） |
 
-合计：`data.xp3` 445MB → **258MB**。
+合计：`data.xp3` 445MB → **375MB**（图片 JPG 化省的）。
 
 ### PSP 实体按键
 
@@ -69,6 +69,10 @@ ruyuepsp-修改版-第11版/
 - `global.pspMenuOpen` 与函数 `pspMenuOpen` 同名被覆盖 → 改名 `global.pspMenuOn`
 - `pspMenuDraw` 的 `drawText` 包 try/catch（日志里出现过 `Font 'system_polyfill/font.ttf$s' cannot be used` 异常）
 - 标题画面判定改用 `global.pspAtTitle`，修「游戏中按 × 有响声不推进」
+
+## 更新记录
+
+- **第 12 版（音频回滚）**：撤销 22.05kHz 单声道→升调如「小黄人」；恢复原始 44.1kHz 立体声 OGG。其余优化（逐字快速 drawText / withback=false / contfreq 60 / JPG 图片 / crossfade 转场 / PSP 按键）保留。
 
 ## 已知问题
 
